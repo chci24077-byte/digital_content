@@ -1,4 +1,6 @@
 
+//ちよの担当
+
 import { useState } from 'react'
 import { INDUSTRY_TAGS, CATEGORY_TAGS } from '../data/mockPosts'
 
@@ -190,13 +192,17 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
             </p>
 
             <div className="confirm-actions">
+
+              {/* 修正ボタンのデザイン改善 */}
               <button
                 type="button"
+                className="edit-button"
                 onClick={() => setShowConfirm(false)}
                 disabled={isSubmitting}
               >
-                修正する
+                ✏️ 修正する
               </button>
+
               <button
                 type="button"
                 className="submit-button"
