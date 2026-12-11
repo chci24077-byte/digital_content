@@ -68,16 +68,14 @@ function App() {
           />
         )}
 
-        {currentView === 'create' && (
-          <CreatePostPage
-            onSubmitPost={handleAddPost}
-            onCancel={() => setCurrentView('home')}
+        {currentView === 'garden' && (
+          <GardenPage
+            totalWaterPt={totalWaterPt}
+            posts={posts}
+            onOpenCreate={() => setCurrentView('create')}
           />
         )}
 
-        {currentView === 'garden' && (
-          <GardenPage totalWaterPt={totalWaterPt} />
-        )}
 
         {currentView === 'detail' && selectedPost && (
           <PostDetailPage
