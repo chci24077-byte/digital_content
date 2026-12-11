@@ -111,6 +111,13 @@ const handleToggleSave = (id) => {
           />
         )}
 
+        {currentView === 'create' && (
+          <CreatePostPage
+            onSubmitPost={handleAddPost}
+            onCancel={() => setCurrentView('home')}
+          />
+        )}
+
         {currentView === 'garden' && (
           <GardenPage
             totalWaterPt={totalWaterPt}

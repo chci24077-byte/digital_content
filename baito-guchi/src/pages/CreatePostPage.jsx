@@ -1,16 +1,33 @@
-
-//ちよの担当
+//ちよの担当（アイコン・ニックネーム選択機能追加）
 
 import { useState } from 'react'
 import { INDUSTRY_TAGS, CATEGORY_TAGS } from '../data/mockPosts'
 
+const AVATAR_OPTIONS = [
+  { icon: '💧', label: 'しずく' },
+  { icon: '🌱', label: 'ふたば' },
+  { icon: '☕', label: 'カフェ' },
+  { icon: '🍽️', label: 'ホール' },
+  { icon: '🏪', label: 'コンビニ' },
+  { icon: '📦', label: '品出し' },
+  { icon: '🐱', label: 'ねこ' },
+  { icon: '🐼', label: 'パンダ' },
+]
+
 export default function CreatePostPage({ onSubmitPost, onCancel }) {
+  // 前回使ったニックネーム・アイコンがあれば初期値にする
+  const [nickname, setNickname] = useState(
+    () => localStorage.getItem('guching_nickname') || ''
+  )
+  const [avatar, setAvatar] = useState(
+    () => localStorage.getItem('guching_avatar') || '💧'
+  )
+
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [selectedIndustries, setSelectedIndustries] = useState(['飲食'])
   const [selectedCategories, setSelectedCategories] = useState(['人間関係'])
 
-  // 新しく追加した状態
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
@@ -34,13 +51,11 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
       return
     }
 
-    if (selectedIndustries.length === 0 ||
-        selectedCategories.length === 0) {
+    if (selectedIndustries.length === 0 || selectedCategories.length === 0) {
       setError('タグをそれぞれ1つ以上選択してください')
       return
     }
 
-    // すぐには投稿せず、確認画面を表示
     setShowConfirm(true)
   }
 
@@ -51,8 +66,16 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
     setIsSubmitting(true)
     setError('')
 
+    const finalNickname = nickname.trim() || '匿名さん'
+
+    // 次回投稿時にも引き継げるように保存
+    localStorage.setItem('guching_nickname', nickname.trim())
+    localStorage.setItem('guching_avatar', avatar)
+
     try {
       await onSubmitPost({
+        nickname: finalNickname,
+        avatar,
         title: title.trim(),
         content: content.trim(),
         industries: selectedIndustries,
@@ -86,6 +109,45 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
 
       <div className="detail-card">
         <form onSubmit={handleSubmit}>
+          {/* アイコン＆ニックネーム設定 */}
+          <label>アイコンを選ぶ</label>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {AVATAR_OPTIONS.map((item) => {
+              const isSelected = avatar === item.icon
+              return (
+                <button
+                  type="button"
+                  key={item.icon}
+                  onClick={() => setAvatar(item.icon)}
+                  title={item.label}
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: '50%',
+                    border: isSelected ? '2px solid #4A90E2' : '1px solid #DCEBFF',
+                    background: isSelected ? '#EBF5FF' : '#F7FAFF',
+                    fontSize: 22,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transform: isSelected ? 'scale(1.08)' : 'scale(1)',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {item.icon}
+                </button>
+              )
+            })}
+          </div>
+
+          <label htmlFor="post-nickname">ニックネーム（任意・未入力なら「匿名さん」）</label>
+          <input
+            id="post-nickname"
+            value={nickname}
+            onChange={(e) => setNickname(e.target.value)}
+            placeholder="例）深夜のコンビニ店員 / 限界カフェバイト"
+            maxLength={15}
+          />
 
           <label htmlFor="post-title">タイトル</label>
           <input
@@ -180,6 +242,10 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
           >
             <h3 id="confirm-title">この内容で投稿しますか？</h3>
 
+            <p>
+              <strong>投稿者：</strong>
+              {avatar} {nickname.trim() || '匿名さん'}
+            </p>
             <p><strong>タイトル：</strong>{title.trim()}</p>
             <p><strong>本文：</strong>{content.trim()}</p>
             <p>
@@ -192,8 +258,6 @@ export default function CreatePostPage({ onSubmitPost, onCancel }) {
             </p>
 
             <div className="confirm-actions">
-
-              {/* 修正ボタンのデザイン改善 */}
               <button
                 type="button"
                 className="edit-button"
