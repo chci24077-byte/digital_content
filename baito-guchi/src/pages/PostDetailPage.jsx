@@ -62,9 +62,9 @@ export default function PostDetailPage({
       <article className="detail-card">
         <div className="post-top">
           <div className="user-badge">
-            <span className="avatar-circle">💧</span>
+            <span className="avatar-circle">{post.avatar || '💧'}</span>
             <div>
-              <div className="anonymous-name">匿名さん</div>
+              <div className="anonymous-name">{post.nickname || '匿名さん'}</div>
               <div className="post-sub-meta">
                 {[...post.industries, ...post.categories].join(' ・ ')} ・ {formatPostTime(post)}
               </div>

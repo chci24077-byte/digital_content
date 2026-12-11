@@ -23,12 +23,22 @@ export async function fetchPosts() {
 
 // 新規投稿の作成
 export async function createPost(newPost) {
-  if (!supabase) return { ...newPost, id: Date.now(), time: 'たった今' }
+  if (!supabase) {
+    return {
+      ...newPost,
+      nickname: newPost.nickname || '匿名さん',
+      avatar: newPost.avatar || '💧',
+      id: Date.now(),
+      time: 'たった今',
+    }
+  }
 
   const { data, error } = await supabase
     .from('posts')
     .insert([
       {
+        nickname: newPost.nickname || '匿名さん',
+        avatar: newPost.avatar || '💧',
         title: newPost.title,
         content: newPost.content,
         industries: newPost.industries,
