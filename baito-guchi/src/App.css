@@ -664,3 +664,37 @@ form textarea {
   padding: 16px;
   text-align: center;
 }
+
+/* ちよの担当：投稿確認画面の修正ボタン */
+
+.confirm-actions .edit-button {
+  width: 100%;
+  padding: 14px 24px;
+  margin-bottom: 12px;
+  background: #e7f2ff;
+  color: #518dc5;
+  border: 2px solid #b7d7f5;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* マウスを乗せたとき */
+.confirm-actions .edit-button:hover {
+  background: #d5e9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(141, 197, 244, 0.3);
+}
+
+/* ボタンを押したとき */
+.confirm-actions .edit-button:active {
+  transform: scale(0.98);
+}
+
+/* 投稿処理中 */
+.confirm-actions .edit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
