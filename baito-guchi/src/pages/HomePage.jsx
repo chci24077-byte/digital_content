@@ -1,8 +1,9 @@
+
 //ホーム一覧（長田さん・柳田さん）雛形作っておきました
 
 import PostCard from '../components/PostCard'
 
-export default function HomePage({ posts, totalWaterPt, onOpenCreate, onSelectPost, onLike }) {
+export default function HomePage({ posts, totalWaterPt, onOpenCreate, onSelectPost, onLike, isSaved, onToggleSave, onOpenSaved, savedCount }) {
   return (
     <div>
       {/* みんなの庭ステータスバナー */}
@@ -30,6 +31,32 @@ export default function HomePage({ posts, totalWaterPt, onOpenCreate, onSelectPo
         </button>
       </section>
 
+
+{/* 保存した投稿への案内 */}
+<section
+  className="saved-posts-banner"
+  onClick={onOpenSaved}
+  role="button"
+  tabIndex={0}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onOpenSaved()
+    }
+  }}
+>
+  <div className="saved-posts-info">
+    <div className="saved-posts-title">
+      🔖 保存した投稿
+      <span>{savedCount}件</span>
+    </div>
+    <p>あとで読み返したい投稿を確認できます</p>
+  </div>
+  <span className="saved-posts-link">一覧を見る →</span>
+</section>
+
+
+
       {/* 投稿一覧 */}
       <section className="posts-section">
         <div className="section-heading">
@@ -44,6 +71,8 @@ export default function HomePage({ posts, totalWaterPt, onOpenCreate, onSelectPo
               post={post}
               onSelect={onSelectPost}
               onLike={onLike}
+              isSaved={isSaved(post.id)}
+              onToggleSave={onToggleSave}
             />
           ))}
         </div>
@@ -51,4 +80,3 @@ export default function HomePage({ posts, totalWaterPt, onOpenCreate, onSelectPo
     </div>
   )
 }
-

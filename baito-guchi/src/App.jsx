@@ -9,9 +9,23 @@ import CreatePostPage from './pages/CreatePostPage'
 import PostDetailPage from './pages/PostDetailPage'
 import RelatedListPage from './pages/RelatedListPage'
 import GardenPage from './pages/GardenPage'
+import SavedPostsPage from './pages/SavedPostsPage'
 
 function App() {
   const [posts, setPosts] = useState([])
+  // 保存した投稿IDを管理（ブラウザに保存）
+const [savedPostIds, setSavedPostIds] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem('savedPostIds')) || []
+  } catch {
+    return []
+  }
+})
+
+// 保存状態が変わったらlocalStorageに記録
+useEffect(() => {
+  localStorage.setItem('savedPostIds', JSON.stringify(savedPostIds))
+}, [savedPostIds])
   // 'home' | 'search' | 'create' | 'garden' | 'detail' | 'related'
   const [currentView, setCurrentView] = useState('home')
   const [selectedPostId, setSelectedPostId] = useState(null)
@@ -21,17 +35,31 @@ function App() {
   }, [])
 
   const handleAddPost = async (newPostData) => {
+    
     const created = await createPost(newPostData)
     setPosts([created, ...posts])
     setCurrentView('home')
   }
 
-  const handleLike = async (id) => {
-    const target = posts.find((p) => p.id === id)
-    if (!target) return
-    const nextLikes = await incrementLike(id, target.likes)
-    setPosts(posts.map((p) => (p.id === id ? { ...p, likes: nextLikes } : p)))
-  }
+  // 投稿の共感処理
+const handleLike = async (id) => {
+  const target = posts.find((p) => p.id === id)
+  if (!target) return
+
+  const nextLikes = await incrementLike(id, target.likes)
+  setPosts(posts.map((p) => (p.id === id ? { ...p, likes: nextLikes } : p)))
+}
+
+// 投稿の保存・解除
+const handleToggleSave = (id) => {
+  setSavedPostIds((prev) =>
+    prev.includes(id)
+      ? prev.filter((savedId) => savedId !== id)
+      : [...prev, id]
+  )
+}
+    
+    
 
   const openDetail = (id) => {
     setSelectedPostId(id)
@@ -52,12 +80,23 @@ function App() {
       <main className="container">
         {currentView === 'home' && (
           <HomePage
-            posts={posts}
-            totalWaterPt={totalWaterPt}
-            onOpenCreate={() => setCurrentView('create')}
-            onSelectPost={openDetail}
-            onLike={handleLike}
+  
+          posts={posts}
+  
+          totalWaterPt={totalWaterPt}
+  
+          onOpenCreate={() => setCurrentView('create')}
+  
+          onSelectPost={openDetail}
+  
+          onLike={handleLike}
+  
+          isSaved={(id) => savedPostIds.includes(id)}
+          onToggleSave={handleToggleSave}
+          onOpenSaved={() => setCurrentView('saved')}
+          savedCount={savedPostIds.length}
           />
+
         )}
 
         {currentView === 'search' && (
@@ -65,6 +104,10 @@ function App() {
             posts={posts}
             onSelectPost={openDetail}
             onLike={handleLike}
+           isSaved={(id) => savedPostIds.includes(id)}
+
+           onToggleSave={handleToggleSave}
+ 
           />
         )}
 
@@ -82,6 +125,20 @@ function App() {
             onOpenCreate={() => setCurrentView('create')}
           />
         )}
+
+                {currentView === 'saved' && (
+          <SavedPostsPage
+            posts={posts.filter((post) => savedPostIds.includes(post.id))}
+            onBack={() => setCurrentView('home')}
+            onSelectPost={openDetail}
+            onLike={handleLike}
+            isSaved={(id) => savedPostIds.includes(id)}
+            onToggleSave={handleToggleSave}
+          />
+        )}
+
+
+
 
         {currentView === 'detail' && selectedPost && (
           <PostDetailPage

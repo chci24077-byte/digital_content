@@ -270,6 +270,23 @@ button {
   font-weight: bold;
 }
 
+/* 投稿の保存ボタン */
+.save-button {
+  border: 1px solid #DCEBFF;
+  background: #F7FAFF;
+  color: #627493;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.save-button.saved {
+  background: #E8F4FF;
+  border-color: #A7D3FF;
+  color: #4A90E2;
+}
+
 .detail-link {
   font-size: 12px;
   color: #4A90E2;
@@ -663,4 +680,31 @@ form textarea {
   border-radius: 16px;
   padding: 16px;
   text-align: center;
+}
+
+/* 保存一覧ページの戻るボタン */
+.saved-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #E2EAF2;
+  border-radius: 20px;
+  background: #F7FAFC;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saved-back-button:hover {
+  background: #EDF4FA;
+  color: #3F6B8A;
+  border-color: #C9D9E8;
+}
+
+.saved-back-button span {
+  font-size: 16px;
 }
