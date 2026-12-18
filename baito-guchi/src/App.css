@@ -682,6 +682,20 @@ form textarea {
   text-align: center;
 }
 
+<<<<<<< HEAD
+/* ちよの担当：投稿確認画面の修正ボタン */
+
+.confirm-actions .edit-button {
+  width: 100%;
+  padding: 14px 24px;
+  margin-bottom: 12px;
+  background: #e7f2ff;
+  color: #518dc5;
+  border: 2px solid #b7d7f5;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+=======
 /* 保存一覧ページの戻るボタン */
 .saved-back-button {
   display: inline-flex;
@@ -695,10 +709,29 @@ form textarea {
   color: #64748B;
   font-size: 13px;
   font-weight: 600;
+>>>>>>> dde1ca211fbb771884c38ad29ac079cd4299acfd
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
+<<<<<<< HEAD
+/* マウスを乗せたとき */
+.confirm-actions .edit-button:hover {
+  background: #d5e9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(141, 197, 244, 0.3);
+}
+
+/* ボタンを押したとき */
+.confirm-actions .edit-button:active {
+  transform: scale(0.98);
+}
+
+/* 投稿処理中 */
+.confirm-actions .edit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+=======
 .saved-back-button:hover {
   background: #EDF4FA;
   color: #3F6B8A;
@@ -707,4 +740,5 @@ form textarea {
 
 .saved-back-button span {
   font-size: 16px;
+>>>>>>> dde1ca211fbb771884c38ad29ac079cd4299acfd
 }
