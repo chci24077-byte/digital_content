@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { INDUSTRY_TAGS, CATEGORY_TAGS } from '../data/mockPosts'
 import PostCard from '../components/PostCard'
 
-export default function SearchPage({ posts = [], onSelectPost, onLike }) {
+export default function SearchPage({ posts = [], onSelectPost, onLike, isSaved, onToggleSave }) {
 
   // キーワード検索
   const [keyword, setKeyword] = useState('')
@@ -235,7 +235,9 @@ export default function SearchPage({ posts = [], onSelectPost, onLike }) {
               post={post}
               onSelect={onSelectPost}
               onLike={onLike}
-            />
+              isSaved={isSaved(post.id)}
+              onToggleSave={onToggleSave}
+              />
           ))
         )}
       </div>

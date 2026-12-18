@@ -1,6 +1,7 @@
+
 //共有パーツ（ことの）
 
-export default function PostCard({ post, onSelect, onLike }) {
+export default function PostCard({ post, onSelect, onLike, isSaved, onToggleSave }) {
   return (
     <article className="post-card" onClick={() => onSelect(post.id)}>
       <div className="post-top">
@@ -32,6 +33,19 @@ export default function PostCard({ post, onSelect, onLike }) {
         >
           🩷 共感 {post.likes}
         </button>
+
+        <button
+          type="button"
+          className={`save-button ${isSaved ? 'saved' : ''}`}
+          aria-pressed={isSaved}
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleSave(post.id)
+          }}
+        >
+          {isSaved ? '🔖 保存済み' : '☆ 保存する'}
+        </button>
+
         <span className="detail-link">似た投稿を見る ＞</span>
       </div>
     </article>
